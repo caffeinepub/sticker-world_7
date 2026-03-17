@@ -1,4 +1,5 @@
 import { AdBanner } from "@/components/AdBanner";
+import { VideoAdOverlay } from "@/components/VideoAdOverlay";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -90,6 +91,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen hero-gradient">
+      {/* Video Ad Overlay — shown once per session */}
+      <VideoAdOverlay />
+
       <Toaster position="top-center" />
 
       {/* Header */}

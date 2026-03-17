@@ -7,7 +7,7 @@ interface AdBannerProps {
 
 export function AdBanner({
   variant,
-  contactEmail = "ads@stickerworld.com",
+  contactEmail = "mmuteeb260@gmail.com",
 }: AdBannerProps) {
   const isLeaderboard = variant === "leaderboard";
 
