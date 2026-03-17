@@ -1,0 +1,211 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Playful candy palette */
+    --background: 0.99 0.005 90;
+    --foreground: 0.18 0.02 260;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 260;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 260;
+
+    /* Hot coral/pink primary */
+    --primary: 0.62 0.22 15;
+    --primary-foreground: 1 0 0;
+
+    /* Soft lavender secondary */
+    --secondary: 0.92 0.04 285;
+    --secondary-foreground: 0.35 0.08 285;
+
+    --muted: 0.94 0.01 280;
+    --muted-foreground: 0.5 0.04 260;
+
+    /* Sunny yellow accent */
+    --accent: 0.93 0.15 95;
+    --accent-foreground: 0.25 0.06 60;
+
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.9 0.02 280;
+    --input: 0.9 0.02 280;
+    --ring: 0.62 0.22 15;
+
+    --radius: 1rem;
+
+    /* Category accent colors */
+    --cat-emoji: 0.85 0.16 85;
+    --cat-animals: 0.78 0.14 145;
+    --cat-food: 0.75 0.18 45;
+    --cat-nature: 0.72 0.16 155;
+    --cat-travel: 0.68 0.18 230;
+    --cat-sports: 0.65 0.2 25;
+    --cat-holidays: 0.72 0.2 355;
+    --cat-kawaii: 0.78 0.18 320;
+    --cat-memes: 0.55 0.15 280;
+    --cat-abstract: 0.7 0.2 200;
+
+    /* Ad banner tokens */
+    --ad-bg: 0.97 0.01 280;
+    --ad-hover: 0.95 0.02 285;
+    --ad-border: 0.82 0.04 280;
+    --ad-accent: 0.62 0.22 15;
+    --ad-text: 0.3 0.03 260;
+    --ad-label: 0.55 0.04 260;
+    --ad-btn-bg: 1 0 0;
+    --ad-btn-hover: 0.96 0.04 15;
+    --ad-btn-border: 0.75 0.06 280;
+    --ad-btn: 0.62 0.22 15;
+    --ad-shadow: 0 4px 24px oklch(0.62 0.22 15 / 0.12);
+
+    --chart-1: 0.62 0.22 15;
+    --chart-2: 0.68 0.18 230;
+    --chart-3: 0.72 0.16 155;
+    --chart-4: 0.85 0.16 85;
+    --chart-5: 0.78 0.18 320;
+
+    --sidebar: 0.99 0.005 90;
+    --sidebar-foreground: 0.18 0.02 260;
+    --sidebar-primary: 0.62 0.22 15;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.93 0.15 95;
+    --sidebar-accent-foreground: 0.25 0.06 60;
+    --sidebar-border: 0.9 0.02 280;
+    --sidebar-ring: 0.62 0.22 15;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .sticker-bounce {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow
+      0.2s ease;
+  }
+
+  .sticker-bounce:hover {
+    transform: scale(1.12) rotate(-2deg);
+    box-shadow: 0 12px 32px oklch(0 0 0 / 0.15);
+  }
+
+  .sticker-bounce:hover .sticker-emoji {
+    animation: wiggle 0.4s ease;
+  }
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-8deg) scale(1.1);
+    }
+    75% {
+      transform: rotate(8deg) scale(1.1);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: -200% center;
+    }
+    to {
+      background-position: 200% center;
+    }
+  }
+
+  .hero-gradient {
+    background: radial-gradient(
+        ellipse 80% 60% at 50% -10%,
+        oklch(0.93 0.15 95 / 0.4) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 90% 50%,
+        oklch(0.78 0.18 320 / 0.25) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 10% 80%,
+        oklch(0.72 0.16 155 / 0.2) 0%,
+        transparent 55%
+      ), oklch(0.99 0.005 90);
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      oklch(0.62 0.22 15),
+      oklch(0.72 0.2 355),
+      oklch(0.65 0.2 25),
+      oklch(0.62 0.22 15)
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+
+  .category-pill {
+    transition: all 0.18s ease;
+  }
+
+  .category-pill:hover {
+    transform: translateY(-1px);
+  }
+
+  .dots-pattern {
+    background-image: radial-gradient(
+      oklch(0.82 0.04 285) 1.5px,
+      transparent 1.5px
+    );
+    background-size: 24px 24px;
+  }
+}
